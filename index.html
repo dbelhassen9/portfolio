@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan BELHASSEN — Portfolio Cybersécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;
+  --accent:#00e5ff;--accent2:#7c4dff;--accent3:#00e676;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:#1e293b;
+  --glow:0 0 30px rgba(0,229,255,.15);
+  --card:#0f1729;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;line-height:1.6}
+
+/* GRID BACKGROUND */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(ellipse at 20% 0%,rgba(124,77,255,.08) 0%,transparent 60%),
+              radial-gradient(ellipse at 80% 100%,rgba(0,229,255,.06) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+section,header,nav{position:relative;z-index:1}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:3px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;padding:1rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(10,14,23,.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);z-index:100;
+}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--accent);letter-spacing:-.5px}
+.nav-logo span{color:var(--accent2)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-status{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--accent3);font-family:'JetBrains Mono',monospace}
+.nav-status::before{content:'';width:8px;height:8px;background:var(--accent3);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 4rem 4rem;
+  position:relative;
+}
+.hero-content{max-width:750px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--accent);border:1px solid rgba(0,229,255,.3);
+  padding:.4rem 1rem;border-radius:20px;margin-bottom:1.5rem;
+  background:rgba(0,229,255,.05);
+}
+.hero-tag::before{content:'>';font-weight:700}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.05;margin-bottom:1rem;letter-spacing:-2px}
+.hero h1 .line1{color:var(--text)}
+.hero h1 .line2{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-desc{font-size:1.15rem;color:var(--text2);max-width:550px;margin-bottom:2.5rem;line-height:1.7}
+.hero-desc strong{color:var(--text);font-weight:600}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  padding:.8rem 1.8rem;border-radius:8px;font-size:.9rem;font-weight:600;
+  text-decoration:none;transition:all .3s;cursor:pointer;border:none;
+  font-family:'Outfit',sans-serif;letter-spacing:.3px;
+}
+.btn-primary{background:var(--accent);color:var(--bg);box-shadow:0 0 25px rgba(0,229,255,.25)}
+.btn-primary:hover{box-shadow:0 0 40px rgba(0,229,255,.4);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid rgba(0,229,255,.4)}
+.btn-outline:hover{background:rgba(0,229,255,.1);border-color:var(--accent)}
+
+/* TERMINAL DECORATION */
+.hero-terminal{
+  position:absolute;right:4rem;top:50%;transform:translateY(-50%);
+  width:420px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;box-shadow:var(--glow);
+  opacity:.9;
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:6px;padding:.7rem 1rem;
+  background:var(--bg);border-bottom:1px solid var(--border);
+}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-dot:nth-child(1){background:#ff5f57}
+.terminal-dot:nth-child(2){background:#ffbd2e}
+.terminal-dot:nth-child(3){background:#28c840}
+.terminal-bar span{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3)}
+.terminal-body{padding:1.2rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.9;color:var(--text2)}
+.terminal-body .prompt{color:var(--accent3)}
+.terminal-body .cmd{color:var(--text)}
+.terminal-body .output{color:var(--text3)}
+.terminal-body .highlight{color:var(--accent)}
+.terminal-body .accent2{color:var(--accent2)}
+.typing{display:inline-block;width:8px;height:14px;background:var(--accent);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SECTIONS */
+.section{padding:6rem 4rem}
+.section-header{margin-bottom:3.5rem}
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--accent2);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:.7rem;display:flex;align-items:center;gap:.7rem;
+}
+.section-label::before{content:'//';color:var(--text3)}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-1px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text{font-size:1rem;color:var(--text2);line-height:1.8}
+.about-text p{margin-bottom:1.2rem}
+.about-text .hl{color:var(--accent);font-weight:500}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;transition:all .3s;position:relative;overflow:hidden;
+}
+.stat-card:hover{border-color:rgba(0,229,255,.3);transform:translateY(-3px)}
+.stat-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0;transition:opacity .3s;
+}
+.stat-card:hover::after{opacity:1}
+.stat-number{font-size:2rem;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.stat-label{font-size:.8rem;color:var(--text3);margin-top:.3rem;text-transform:uppercase;letter-spacing:1px}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:3rem}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
+.timeline-item{position:relative;margin-bottom:3rem}
+.timeline-item::before{
+  content:'';position:absolute;left:-3rem;top:.4rem;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  box-shadow:0 0 12px rgba(0,229,255,.4);
+}
+.timeline-item:last-child::before{border-color:var(--accent2);box-shadow:0 0 12px rgba(124,77,255,.4)}
+.timeline-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-bottom:.3rem}
+.timeline-role{font-size:1.25rem;font-weight:700;margin-bottom:.2rem}
+.timeline-company{font-size:.9rem;color:var(--accent2);margin-bottom:.8rem;font-weight:500}
+.timeline-desc{color:var(--text2);font-size:.9rem;line-height:1.7}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  padding:.3rem .7rem;border-radius:4px;
+  background:rgba(0,229,255,.08);color:var(--accent);
+  border:1px solid rgba(0,229,255,.15);
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.skill-category{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.8rem;transition:all .3s;
+}
+.skill-category:hover{border-color:rgba(124,77,255,.3);transform:translateY(-3px)}
+.skill-icon{font-size:1.8rem;margin-bottom:1rem}
+.skill-cat-title{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
+.skill-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-pill{
+  font-size:.78rem;padding:.35rem .8rem;border-radius:20px;
+  background:rgba(124,77,255,.1);color:var(--accent2);
+  border:1px solid rgba(124,77,255,.2);font-weight:500;
+  transition:all .3s;
+}
+.skill-pill:hover{background:rgba(124,77,255,.2);transform:scale(1.05)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:2rem;position:relative;
+  transition:all .4s;overflow:hidden;
+}
+.project-card:hover{border-color:rgba(0,229,255,.3);transform:translateY(-4px);box-shadow:var(--glow)}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transition:transform .4s;transform-origin:left;
+}
+.project-card:hover::before{transform:scaleX(1)}
+.project-type{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem}
+.project-title{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.project-desc{font-size:.88rem;color:var(--text2);margin-bottom:1.2rem;line-height:1.6}
+.project-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.project-link{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  color:var(--accent);text-decoration:none;transition:color .3s;
+}
+.project-link:hover{color:var(--accent2)}
+.project-link svg{width:14px;height:14px}
+
+/* MATCH SECTION (for EssilorLuxottica) */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.match-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.8rem;position:relative;overflow:hidden;
+}
+.match-card::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));
+}
+.match-need{font-size:.8rem;color:var(--accent2);font-weight:600;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.match-response{font-size:.92rem;color:var(--text2);line-height:1.7}
+.match-response strong{color:var(--text);font-weight:600}
+
+/* FORMATION */
+.formation-list{display:grid;gap:1.5rem}
+.formation-item{
+  display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.8rem;transition:all .3s;
+}
+.formation-item:hover{border-color:rgba(0,229,255,.2)}
+.formation-year{
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  color:var(--accent);white-space:nowrap;padding-top:.2rem;
+  min-width:100px;
+}
+.formation-name{font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.formation-school{font-size:.85rem;color:var(--accent2);margin-bottom:.4rem}
+.formation-detail{font-size:.85rem;color:var(--text3)}
+
+/* CONTACT */
+.contact-content{text-align:center;max-width:600px;margin:0 auto}
+.contact-content p{font-size:1.1rem;color:var(--text2);margin-bottom:2rem;line-height:1.7}
+.contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.contact-card{
+  display:flex;align-items:center;gap:.8rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.5rem;text-decoration:none;
+  transition:all .3s;color:var(--text);
+}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--glow)}
+.contact-card .icon{font-size:1.2rem}
+.contact-card .info .label{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.contact-card .info .value{font-size:.9rem;font-weight:500}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:2rem 4rem;
+  border-top:1px solid var(--border);
+  font-size:.75rem;color:var(--text3);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-terminal{display:none}
+  .hero{padding:7rem 2rem 4rem}
+}
+@media(max-width:900px){
+  .section{padding:4rem 2rem}
+  .about-grid,.match-grid{grid-template-columns:1fr}
+  nav{padding:1rem}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .about-stats{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .contact-links{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">dan<span>.sec</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status">Disponible sept. 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Recherche alternance Cybersécurité — Sept. 2026</div>
+    <h1>
+      <span class="line1">Dan BELHASSEN</span><br>
+      <span class="line2">Alternant Cybersécurité</span>
+    </h1>
+    <p class="hero-desc">
+      Étudiant en <strong>Architecture Système-Réseaux et Sécurité Informatique</strong> à l'ESGI, actuellement assistant du RSSI en milieu hospitalier. Passionné par la réponse à incidents et la chasse aux menaces.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn btn-primary">Mon parcours →</a>
+      <a href="https://github.com/dbelhassen9" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="hero-terminal">
+    <div class="terminal-bar">
+      <div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div>
+      <span>dan@kali:~</span>
+    </div>
+    <div class="terminal-body">
+      <span class="prompt">┌──(dan㉿kali)-[~]</span><br>
+      <span class="prompt">└─$</span> <span class="cmd">whoami</span><br>
+      <span class="output">Dan BELHASSEN — Alternant Cybersécurité</span><br><br>
+      <span class="prompt">└─$</span> <span class="cmd">cat formation.txt</span><br>
+      <span class="highlight">ESGI</span> <span class="output">— Expert Systèmes, Réseaux & Sécurité</span><br>
+      <span class="output">Promotion 2028</span><br><br>
+      <span class="prompt">└─$</span> <span class="cmd">cat poste_actuel.txt</span><br>
+      <span class="accent2">Assistant du RSSI</span><br>
+      <span class="output">Hôpital Intercommunal de Créteil</span><br><br>
+      <span class="prompt">└─$</span> <span class="cmd">echo $OBJECTIF</span><br>
+      <span class="highlight">Alternance Cybersécurité — Disponible sept. 2026</span><br>
+      <span class="prompt">└─$</span> <span class="typing"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-header fade-up">
+    <div class="section-label">À propos</div>
+    <h2 class="section-title">Sécuriser, détecter, répondre.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        Actuellement en alternance en tant qu'<span class="hl">assistant du RSSI</span> à l'Hôpital Intercommunal de Créteil, j'interviens au quotidien sur des problématiques concrètes de cybersécurité en milieu critique : cartographie du système d'information, configuration de bastions sécurisés, développement d'outils internes et gestion des incidents.
+      </p>
+      <p>
+        Mon parcours m'a permis de développer une vision transversale de la sécurité informatique, allant de l'administration de bases de données à la supervision réseau, en passant par le développement de scripts d'automatisation et l'analyse de protocoles médicaux (HL7).
+      </p>
+      <p>
+        Je recherche une alternance <span class="hl">à partir de septembre 2026</span> pour continuer à monter en compétences sur la réponse à incidents, le threat hunting et la forensique numérique au sein d'une équipe SOC ou CSIRT.
+      </p>
+    </div>
+    <div class="about-stats fade-up">
+      <div class="stat-card">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Ans d'expérience cyber</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">RSSI</div>
+        <div class="stat-label">Assistant du RSSI</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Langages maîtrisés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2028</div>
+        <div class="stat-label">Diplôme Expert ESGI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background:var(--bg2)">
+  <div class="section-header fade-up">
+    <div class="section-label">Parcours</div>
+    <h2 class="section-title">Expériences professionnelles</h2>
+  </div>
+  <div class="timeline fade-up">
+    <div class="timeline-item">
+      <div class="timeline-date">Novembre 2024 — Juillet 2026</div>
+      <div class="timeline-role">Assistant du RSSI — Alternance Cybersécurité</div>
+      <div class="timeline-company">Hôpital Intercommunal de Créteil</div>
+      <div class="timeline-desc">
+        Résolution de problèmes transverses (développement, réseaux, sécurité). Travail sur la cartographie du système d'information hospitalier, configuration et administration d'un bastion Wallix, et mise en relation avec les interlocuteurs du domaine médical sur les sujets IT/sécurité.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Wallix Bastion</span>
+        <span class="tag">Cartographie SI</span>
+        <span class="tag">Sécurité réseau</span>
+        <span class="tag">HL7</span>
+        <span class="tag">Oracle PL/SQL</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Mai 2024 — Juillet 2024</div>
+      <div class="timeline-role">Stage — Administrateur BDD & Développeur Logiciel</div>
+      <div class="timeline-company">Hôpital Intercommunal de Créteil</div>
+      <div class="timeline-desc">
+        Optimisation des requêtes sur la base de données patients. Développement d'un site d'analyse de fichiers HL7 (HTML, CSS, JS, PHP) avec stockage Oracle PL/SQL. Configuration d'un bastion Wallix pour sécuriser les accès aux systèmes.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Oracle PL/SQL</span>
+        <span class="tag">PHP</span>
+        <span class="tag">HL7</span>
+        <span class="tag">Optimisation BDD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-header fade-up">
+    <div class="section-label">Compétences</div>
+    <h2 class="section-title">Stack technique</h2>
+  </div>
+  <div class="skills-grid fade-up">
+    <div class="skill-category">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-cat-title">Cybersécurité</div>
+      <div class="skill-list">
+        <span class="skill-pill">Kali Linux</span>
+        <span class="skill-pill">OSINT</span>
+        <span class="skill-pill">Wallix Bastion</span>
+        <span class="skill-pill">Cartographie SI</span>
+        <span class="skill-pill">Gestion d'incidents</span>
+        <span class="skill-pill">Analyse HL7</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-icon">💻</div>
+      <div class="skill-cat-title">Développement</div>
+      <div class="skill-list">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">C / C#</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">PHP</span>
+        <span class="skill-pill">Rust</span>
+        <span class="skill-pill">OCaml</span>
+        <span class="skill-pill">VBA</span>
+        <span class="skill-pill">Java</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-cat-title">Réseaux & Systèmes</div>
+      <div class="skill-list">
+        <span class="skill-pill">Architecture Réseau</span>
+        <span class="skill-pill">Virtualisation</span>
+        <span class="skill-pill">Linux avancé</span>
+        <span class="skill-pill">Windows Server</span>
+        <span class="skill-pill">Active Directory</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-cat-title">Bases de données & Web</div>
+      <div class="skill-list">
+        <span class="skill-pill">Oracle PL/SQL</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">HTML / CSS</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">PHP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects" style="background:var(--bg2)">
+  <div class="section-header fade-up">
+    <div class="section-label">Réalisations</div>
+    <h2 class="section-title">Projets</h2>
+  </div>
+  <div class="projects-grid fade-up">
+    <div class="project-card">
+      <div class="project-type">Projet professionnel</div>
+      <div class="project-title">Analyseur de fichiers HL7</div>
+      <div class="project-desc">Site web d'analyse et de parsing de fichiers HL7 (protocole de communication hospitalier) avec stockage en base de données Oracle pour l'Hôpital Intercommunal de Créteil.</div>
+      <div class="project-tech">
+        <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Oracle PL/SQL</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-type">Projet professionnel</div>
+      <div class="project-title">Configuration Wallix Bastion</div>
+      <div class="project-desc">Mise en place et configuration d'un bastion Wallix pour sécuriser les entrées et sorties sur les systèmes de l'hôpital. Gestion des accès privilégiés et traçabilité des sessions.</div>
+      <div class="project-tech">
+        <span class="tag">Wallix</span><span class="tag">PAM</span><span class="tag">Sécurité réseau</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-type">Projet annuel ESGI</div>
+      <div class="project-title">Infrastructure réseau & site de livraison</div>
+      <div class="project-desc">Conception complète d'une infrastructure réseau avec déploiement d'un site web de livraison de colis. Architecture réseau, virtualisation et développement applicatif.</div>
+      <div class="project-tech">
+        <span class="tag">Réseau</span><span class="tag">Virtualisation</span><span class="tag">Web</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-type">Projet personnel — GitHub</div>
+      <div class="project-title">Bot Vinted Discord</div>
+      <div class="project-desc">Bot Discord déployable permettant de surveiller les annonces Vinted en temps réel, avec notifications automatiques. Développé en JavaScript et déployé via Discord API.</div>
+      <div class="project-tech">
+        <span class="tag">JavaScript</span><span class="tag">Discord API</span><span class="tag">Bot</span>
+      </div>
+      <a href="https://github.com/dbelhassen9/vinted_discord_bot" target="_blank" class="project-link">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Voir sur GitHub
+      </a>
+    </div>
+    <div class="project-card">
+      <div class="project-type">Projet personnel — GitHub</div>
+      <div class="project-title">Jeu de Roulette en C</div>
+      <div class="project-desc">Jeu de roulette de casino en langage C avec interface graphique. Expérience immersive respectant les règles officielles du jeu. Projet collaboratif.</div>
+      <div class="project-tech">
+        <span class="tag">C</span><span class="tag">Interface graphique</span>
+      </div>
+      <a href="https://github.com/dbelhassen9/RouletteLangageC" target="_blank" class="project-link">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Voir sur GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section class="section" id="formation" style="background:var(--bg2)">
+  <div class="section-header fade-up">
+    <div class="section-label">Formation</div>
+    <h2 class="section-title">Parcours académique</h2>
+  </div>
+  <div class="formation-list fade-up">
+    <div class="formation-item">
+      <div class="formation-year">2023 — 2028</div>
+      <div>
+        <div class="formation-name">Expert en Architecture Système-Réseaux et Sécurité Informatique</div>
+        <div class="formation-school">ESGI Paris</div>
+        <div class="formation-detail">Formation en alternance — Titre RNCP Niveau 7 (Bac+5)</div>
+      </div>
+    </div>
+    <div class="formation-item">
+      <div class="formation-year">2022 — 2023</div>
+      <div>
+        <div class="formation-name">Prépa Ingénieur en Informatique</div>
+        <div class="formation-school">EPITA Paris</div>
+        <div class="formation-detail">Niveau prépa ingénieur en informatique</div>
+      </div>
+    </div>
+    <div class="formation-item">
+      <div class="formation-year">2020 — 2022</div>
+      <div>
+        <div class="formation-name">Baccalauréat — Spécialités Mathématiques & Physique-Chimie</div>
+        <div class="formation-school">Alliance Pavillons-sous-Bois</div>
+        <div class="formation-detail">Mention Assez Bien</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header fade-up" style="text-align:center">
+    <div class="section-label" style="justify-content:center">Contact</div>
+    <h2 class="section-title">Échangeons ensemble</h2>
+  </div>
+  <div class="contact-content fade-up">
+    <p>Disponible pour une alternance en cybersécurité à partir de <strong>septembre 2026</strong>, au rythme 2 semaines entreprise / 2 semaines école.</p>
+    <div class="contact-links">
+      <a href="/cdn-cgi/l/email-protection#094d6867276b6c6561687a7a6c67303a496e64686065276a6664" class="contact-card">
+        <span class="icon">✉️</span>
+        <div class="info">
+          <div class="label">Email</div>
+          <div class="value"><span class="__cf_email__" data-cfemail="561237387834333a3e37252533386f6516313b373f3a7835393b">[email&#160;protected]</span></div>
+        </div>
+      </a>
+      <a href="tel:+33651780748" class="contact-card">
+        <span class="icon">📱</span>
+        <div class="info">
+          <div class="label">Téléphone</div>
+          <div class="value">06 51 78 07 48</div>
+        </div>
+      </a>
+      <a href="https://github.com/dbelhassen9" target="_blank" class="contact-card">
+        <span class="icon">💻</span>
+        <div class="info">
+          <div class="label">GitHub</div>
+          <div class="value">dbelhassen9</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/dan-belhassen" target="_blank" class="contact-card">
+        <span class="icon">🔗</span>
+        <div class="info">
+          <div class="label">LinkedIn</div>
+          <div class="value">Dan Belhassen</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Dan BELHASSEN — Portfolio Cybersécurité</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el =
